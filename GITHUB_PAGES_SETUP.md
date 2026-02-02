@@ -9,12 +9,12 @@
    - Branch: `gh-pages` / `root`
 4. Click **Save**
 
-That's it! Your site is now deployed at: `https://username.github.io/Audio-Scribe/`
+That's it! Your site is now deployed at: `https://username.github.io/Audio-Scribe-Replit/`
 
 ## What Changed in the Code
 
-✅ **vite.config.ts**: Added `base: "/Audio-Scribe/"`  
-✅ **client/src/App.tsx**: Router configured with `base="/Audio-Scribe/"`  
+✅ **vite.config.ts**: Added `base: "/Audio-Scribe-Replit/"`  
+✅ **client/src/App.tsx**: Router configured with `base="/Audio-Scribe-Replit/"`  
 ✅ **.github/workflows/deploy.yml**: Automated build & deployment workflow  
 
 ## To Deploy
@@ -32,7 +32,7 @@ git push origin main
 npm install
 npm run build
 npm run preview
-# Open: http://localhost:4173/Audio-Scribe/
+# Open: http://localhost:4173/Audio-Scribe-Replit/
 ```
 
 ## Documentation
@@ -43,7 +43,7 @@ See [DEPLOYMENT.md](./DEPLOYMENT.md) for detailed guide, troubleshooting, and ro
 
 1. ✅ Push code to `main` branch
 2. ⏳ Wait 1-2 minutes for GitHub Actions to build
-3. ✅ Visit `https://username.github.io/Audio-Scribe/` to see your site live!
+3. ✅ Visit `https://username.github.io/Audio-Scribe-Replit/` to see your site live!
 
 ---
 

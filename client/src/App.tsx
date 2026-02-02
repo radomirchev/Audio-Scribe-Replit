@@ -17,7 +17,7 @@ function AppRouter() {
 
 function App() {
   return (
-    <Router base="/Audio-Scribe/">
+    <Router base="/Audio-Scribe-Replit/">
       <QueryClientProvider client={queryClient}>
         <TooltipProvider>
           <AppRouter />

@@ -42,11 +42,11 @@ The repository settings SHALL be configured so that GitHub Pages serves content 
 #### Scenario: GitHub Pages settings updated
 - **WHEN** repository settings are accessed in GitHub UI (Settings → Pages)
 - **THEN** the source is set to `gh-pages` branch
-- **AND** the site URL is displayed as `https://username.github.io/Audio-Scribe/`
+- **AND** the site URL is displayed as `https://username.github.io/Audio-Scribe-Replit/`
 
 #### Scenario: Site is live at GitHub Pages URL
 - **WHEN** a deployment completes
-- **THEN** the application is accessible at `https://username.github.io/Audio-Scribe/`
+- **THEN** the application is accessible at `https://username.github.io/Audio-Scribe-Replit/`
 - **AND** navigating to the root URL loads the application
 
 ### Requirement: Deployment supports manual trigger

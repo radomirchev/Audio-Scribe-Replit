@@ -32,7 +32,7 @@ The app uses React with likely client-side routing (React Router or similar). Cu
 ## Decisions
 
 ### 1. **Vite Base Path Configuration**
-**Decision:** Set `base: '/Audio-Scribe/'` in `vite.config.ts`
+**Decision:** Set `base: '/Audio-Scribe-Replit/'` in `vite.config.ts`
 
 **Rationale:** This ensures all dev and prod builds reference assets relative to the GitHub Pages subdirectory. Vite will automatically prepend this path to imports and asset references during build.
 
@@ -41,7 +41,7 @@ The app uses React with likely client-side routing (React Router or similar). Cu
 - Runtime base path detection: Adds complexity; static config is simpler and more reliable
 
 ### 2. **Routing Strategy**
-**Decision:** Configure React Router with `basename="/Audio-Scribe/"` to prefix all routes
+**Decision:** Configure React Router with `basename="/Audio-Scribe-Replit/"` to prefix all routes
 
 **Rationale:** React Router's `basename` prop ensures internal navigation links and programmatic navigation work within the subdirectory context. This is standard practice for SPAs on GitHub Pages.
 
@@ -83,21 +83,21 @@ The app uses React with likely client-side routing (React Router or similar). Cu
 
 | Risk | Mitigation |
 |------|-----------|
-| **Base path prefix hard-coded to `/Audio-Scribe/`** | If repo is renamed or moved, base path breaks. Mitigate: Document update steps clearly. Consider supporting env-based config if future flexibility needed. |
+| **Base path prefix hard-coded to `/Audio-Scribe-Replit/`** | If repo is renamed or moved, base path breaks. Mitigate: Document update steps clearly. Consider supporting env-based config if future flexibility needed. |
 | **GitHub Actions secrets/permissions misconfigured** | Workflow fails silently or deploys fail. Mitigate: Use default GITHUB_TOKEN with appropriate permissions; test on a branch first. |
 | **Browser caching of old assets** | Users see stale JS/CSS after deployment. Mitigate: Vite includes content hashes in filenames; cache busting works automatically. Recommend users do hard refresh if needed. |
-| **SPA routing 404 on GitHub Pages** | Direct navigation to subpaths (e.g., `/Audio-Scribe/editor/`) fails. Mitigate: Use GitHub Pages' 404 redirect to `index.html` (not supported natively; requires workaround). **Action Item:** Verify app's 404 handling in tests. |
+| **SPA routing 404 on GitHub Pages** | Direct navigation to subpaths (e.g., `/Audio-Scribe-Replit/editor/`) fails. Mitigate: Use GitHub Pages' 404 redirect to `index.html` (not supported natively; requires workaround). **Action Item:** Verify app's 404 handling in tests. |
 
 ## Migration Plan
 
 ### Deployment Steps
 
 1. **Update Vite Config**
-   - Add `base: '/Audio-Scribe/'` to `vite.config.ts`
+   - Add `base: '/Audio-Scribe-Replit/'` to `vite.config.ts`
    - Test locally with `npm run build` and `npm run preview`
 
 2. **Update React Router**
-   - Wrap `<BrowserRouter>` with `basename="/Audio-Scribe/"` prop
+   - Wrap `<BrowserRouter>` with `basename="/Audio-Scribe-Replit/"` prop
    - Test route navigation in dev and preview modes
 
 3. **Create GitHub Actions Workflow**
@@ -110,7 +110,7 @@ The app uses React with likely client-side routing (React Router or similar). Cu
    - Save and wait for initial deployment
 
 5. **Verify Deployment**
-   - Navigate to `https://username.github.io/Audio-Scribe/`
+   - Navigate to `https://username.github.io/Audio-Scribe-Replit/`
    - Test all routes and navigation
    - Verify assets load correctly
 

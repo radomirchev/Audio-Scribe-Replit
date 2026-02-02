@@ -33,7 +33,7 @@ The workflow file is located at [.github/workflows/deploy.yml](.github/workflows
 
 2. **Verify Deployment**
    - GitHub Pages is now enabled
-   - The site URL will appear: `https://username.github.io/Audio-Scribe/`
+   - The site URL will appear: `https://username.github.io/Audio-Scribe-Replit/`
    - Initial deployment may take 1-2 minutes
 
 ## Testing Locally
@@ -51,26 +51,26 @@ npm run build
 npm run preview
 ```
 
-Then open `http://localhost:4173/Audio-Scribe/` in your browser.
+Then open `http://localhost:4173/Audio-Scribe-Replit/` in your browser.
 
 ### What to Test
 
 - [ ] Home page loads correctly
 - [ ] Navigation between routes works (no full page reloads)
 - [ ] All images and assets load (check DevTools Network tab)
-- [ ] Deep links work: directly navigate to any URL like `/Audio-Scribe/editor/`
+- [ ] Deep links work: directly navigate to any URL like `/Audio-Scribe-Replit/editor/`
 - [ ] Browser back/forward buttons work
 - [ ] No 404 errors in console or Network tab
 
 ## Verification After Deployment
 
 1. **Visit the Live Site**
-   - Open `https://username.github.io/Audio-Scribe/`
+   - Open `https://username.github.io/Audio-Scribe-Replit/`
    - Should load the same as local preview
 
 2. **Test Navigation**
    - Click through all navigation links
-   - Verify URLs include `/Audio-Scribe/` prefix
+   - Verify URLs include `/Audio-Scribe-Replit/` prefix
    - No 404 errors should appear
 
 3. **Check DevTools**
@@ -125,8 +125,8 @@ GitHub Actions will automatically redeploy with the previous version.
 **Cause**: GitHub Pages doesn't natively support client-side SPA routing without special configuration.
 
 **Solution**: The application uses client-side routing (wouter) which handles this. Make sure:
-- Base path in `vite.config.ts` is set to `'/Audio-Scribe/'`
-- Router in `client/src/App.tsx` has `base="/Audio-Scribe/"` prop
+- Base path in `vite.config.ts` is set to `'/Audio-Scribe-Replit/'`
+- Router in `client/src/App.tsx` has `base="/Audio-Scribe-Replit/"` prop
 - `index.html` contains the same path prefixes
 
 ### Issue: Assets (CSS, JS, images) return 404
@@ -134,11 +134,11 @@ GitHub Actions will automatically redeploy with the previous version.
 **Cause**: Base path configuration not applied correctly.
 
 **Solution**:
-1. Verify `vite.config.ts` contains `base: "/Audio-Scribe/"`
+1. Verify `vite.config.ts` contains `base: "/Audio-Scribe-Replit/"`
 2. Run `npm run build` and check generated `index.html`
-3. All asset URLs should start with `/Audio-Scribe/`
+3. All asset URLs should start with `/Audio-Scribe-Replit/`
 
-Example correct URL: `/Audio-Scribe/assets/index-DDbzZygX.js`
+Example correct URL: `/Audio-Scribe-Replit/assets/index-DDbzZygX.js`
 
 ### Issue: Workflow fails to build
 
@@ -167,7 +167,7 @@ Common fixes:
 File: `vite.config.ts`
 ```typescript
 export default defineConfig({
-  base: "/Audio-Scribe/",  // ← GitHub Pages subdirectory
+  base: "/Audio-Scribe-Replit/",  // ← GitHub Pages subdirectory
   // ... rest of config
 });
 ```
@@ -175,7 +175,7 @@ export default defineConfig({
 ### Router Configuration
 File: `client/src/App.tsx`
 ```tsx
-<Router base="/Audio-Scribe/">
+<Router base="/Audio-Scribe-Replit/">
   {/* Routes */}
 </Router>
 ```
@@ -194,8 +194,8 @@ File: `.github/workflows/deploy.yml`
 
 ## Summary of Changes Made
 
-✅ Vite configured with `/Audio-Scribe/` base path  
-✅ Router configured with `/Audio-Scribe/` basename  
+✅ Vite configured with `/Audio-Scribe-Replit/` base path  
+✅ Router configured with `/Audio-Scribe-Replit/` basename  
 ✅ GitHub Actions deployment workflow created  
 ✅ Build tested locally with correct asset paths  
 
