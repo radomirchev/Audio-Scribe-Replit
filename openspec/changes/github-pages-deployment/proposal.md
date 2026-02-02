@@ -1,6 +1,6 @@
 ## Why
 
-The Audio-Scribe application is currently built with Vite and uses client-side routing via React, but is not configured for GitHub Pages deployment. GitHub Pages serves from a subdirectory (e.g., `https://username.github.io/Audio-Scribe/`) which breaks relative URL routing and asset loading in single-page applications. Additionally, there is no automated deployment workflow. The app needs proper configuration, routing fixes, and a GitHub Actions workflow to enable seamless deployment and hosting on GitHub Pages with fully functional navigation.
+The Audio-Scribe application is currently built with Vite and uses client-side routing via React, but is not configured for GitHub Pages deployment. GitHub Pages serves from a subdirectory (e.g., `https://username.github.io/Audio-Scribe-Replit/`) which breaks relative URL routing and asset loading in single-page applications. Additionally, there is no automated deployment workflow. The app needs proper configuration, routing fixes, and a GitHub Actions workflow to enable seamless deployment and hosting on GitHub Pages with fully functional navigation.
 
 ## What Changes
 
